@@ -1,16 +1,79 @@
-# React + Vite
+# 🍽️ Jelovnik – React frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React aplikacija za prikaz i uređivanje jelovnika. Podaci se ne čuvaju u samoj aplikaciji, već se preuzimaju sa REST API-ja napisanog u Node.js-u i Express-u.
 
-Currently, two official plugins are available:
+🔗 Backend (Express API): [node-express-jelovnik](https://github.com/AngieAna/node-express-jelovnik)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Šta aplikacija radi
 
-## React Compiler
+- prikazuje listu jela sa servera (GET)
+- dodaje novo jelo preko forme (POST)
+- briše jelo klikom na dugme „Obriši” (DELETE)
+- prikazuje poruke o uspehu i greškama koje vraća server (npr. „Naziv jela je obavezan”)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tehnologije
 
-## Expanding the ESLint configuration
+- React (Vite)
+- JavaScript, JSX
+- `useState`, `useEffect`, `fetch`
+- Vite proxy za povezivanje sa Express serverom
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Pokretanje
+
+Potrebno je pokrenuti **oba servera**, svaki u svom terminalu.
+
+**1. Backend (port 5000)**
+
+```
+cd node-express-jelovnik
+npm install
+npm run dev
+```
+
+**2. Frontend (port 5173)**
+
+```
+cd jelovnik-react
+npm install
+npm run dev
+```
+
+Zatim otvoriti u browseru:
+
+```
+http://localhost:5173/
+```
+
+## Kako su povezani frontend i backend
+
+U `vite.config.js` je podešen proxy: svaki zahtev koji počinje sa `/api` prosleđuje se na `http://localhost:5000`. Zbog toga se u kodu koristi kratka adresa `fetch('/api/menu')`.
+
+## Struktura
+
+```
+src/
+├── components/
+│   └── MenuItem.jsx   prikaz jednog jela i dugme za brisanje
+├── App.jsx            lista jela, forma i komunikacija sa API-jem
+├── main.jsx           ulazna tačka aplikacije
+└── index.css, App.css stilovi
+```
+
+## Naučeno
+
+- pravljenje React projekta pomoću Vite-a
+- komponente, JSX i props (uključujući slanje funkcije kao propsa)
+- state (`useState`) i učitavanje podataka (`useEffect` + `fetch`)
+- kontrolisana polja forme
+- slanje POST i DELETE zahteva iz Reacta
+- podešavanje proxy-ja u Vite-u
+
+## Sledeći koraci
+
+- izmena jela (PUT)
+- PostgreSQL baza umesto podataka u memoriji
+- prijava korisnika i uloge (admin / običan korisnik)
+
+## Autor
+
+Ana Tanasijević · praksa u Ingsoftware-u
