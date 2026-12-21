@@ -57,6 +57,23 @@ function App() {
     }
   }
 
+  // izmeni jelo na serveru
+  const updateItem = async (id, updatedItem) => {
+    const res = await fetch(`/api/menu/${id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(updatedItem),
+    })
+    const data = await res.json()
+
+    if (res.ok) {
+      setMessage('✏️ Jelo je izmenjeno')
+      fetchMenu()
+    } else {
+      setMessage('❌ ' + data.message)
+    }
+  }
+
   // obriši jelo na serveru
   const deleteItem = async (id) => {
     const res = await fetch(`/api/menu/${id}`, {
@@ -90,6 +107,7 @@ function App() {
                 price={item.price}
                 category={item.category}
                 onDelete={deleteItem}
+                onUpdate={updateItem}
               />
             ))}
           </ul>
