@@ -6,8 +6,11 @@ React aplikacija za prikaz i uređivanje jelovnika. Podaci se ne čuvaju u samoj
 
 ## Šta aplikacija radi
 
+Aplikacija podržava kompletan CRUD nad jelima:
+
 - prikazuje listu jela sa servera (GET)
 - dodaje novo jelo preko forme (POST)
+- menja postojeće jelo klikom na „Izmeni” i „Sačuvaj” (PUT)
 - briše jelo klikom na dugme „Obriši” (DELETE)
 - prikazuje poruke o uspehu i greškama koje vraća server (npr. „Naziv jela je obavezan”)
 
@@ -53,7 +56,7 @@ U `vite.config.js` je podešen proxy: svaki zahtev koji počinje sa `/api` prosl
 ```
 src/
 ├── components/
-│   └── MenuItem.jsx   prikaz jednog jela i dugme za brisanje
+│   └── MenuItem.jsx   prikaz jednog jela, izmena i brisanje
 ├── App.jsx            lista jela, forma i komunikacija sa API-jem
 ├── main.jsx           ulazna tačka aplikacije
 └── index.css, App.css stilovi
@@ -65,14 +68,15 @@ src/
 - komponente, JSX i props (uključujući slanje funkcije kao propsa)
 - state (`useState`) i učitavanje podataka (`useEffect` + `fetch`)
 - kontrolisana polja forme
-- slanje POST i DELETE zahteva iz Reacta
+- uslovni prikaz (npr. režim izmene jela)
+- slanje POST, PUT i DELETE zahteva iz Reacta
 - podešavanje proxy-ja u Vite-u
 
 ## Sledeći koraci
 
-- izmena jela (PUT)
 - PostgreSQL baza umesto podataka u memoriji
 - prijava korisnika i uloge (admin / običan korisnik)
+- uređivanje izgleda (CSS)
 
 ## Autor
 
