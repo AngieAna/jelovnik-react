@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
+import { getErrorMessage, NETWORK_ERROR } from '../utils/errorMessage.js'
 
 function MenuItemPage() {
   const { id } = useParams()
@@ -12,15 +13,15 @@ function MenuItemPage() {
     const fetchItem = async () => {
       try {
         const res = await fetch(`/api/menu/${id}`)
-        const data = await res.json()
+        const data = await res.json().catch(() => ({}))
 
         if (res.ok) {
           setItem(data)
         } else {
-          setError(data.message)
+          setError(getErrorMessage(res.status, data.message))
         }
       } catch (error) {
-        setError('Greška pri učitavanju jela')
+        setError(NETWORK_ERROR)
       } finally {
         setLoading(false)
       }

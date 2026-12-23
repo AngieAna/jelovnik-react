@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react'
 import MenuItem from '../components/MenuItem.jsx'
+import { getErrorMessage, NETWORK_ERROR } from '../utils/errorMessage.js'
 
 function MenuPage() {
   const [menu, setMenu] = useState([])
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState('')
 
   // polja forme
   const [name, setName] = useState('')
@@ -15,10 +17,16 @@ function MenuPage() {
   const fetchMenu = async () => {
     try {
       const res = await fetch('/api/menu')
-      const data = await res.json()
-      setMenu(data)
+      const data = await res.json().catch(() => ({}))
+
+      if (res.ok) {
+        setMenu(data)
+        setLoadError('')
+      } else {
+        setLoadError(getErrorMessage(res.status, data.message))
+      }
     } catch (error) {
-      console.log('Greška pri učitavanju jelovnika', error)
+      setLoadError(NETWORK_ERROR)
     } finally {
       setLoading(false)
     }
@@ -38,53 +46,65 @@ function MenuPage() {
       category,
     }
 
-    const res = await fetch('/api/menu', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(newItem),
-    })
-    const data = await res.json()
+    try {
+      const res = await fetch('/api/menu', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(newItem),
+      })
+      const data = await res.json().catch(() => ({}))
 
-    if (res.ok) {
-      setMessage('✅ Jelo je dodato')
-      setName('')
-      setPrice('')
-      setCategory('')
-      fetchMenu()
-    } else {
-      setMessage('❌ ' + data.message)
+      if (res.ok) {
+        setMessage('✅ Jelo je dodato')
+        setName('')
+        setPrice('')
+        setCategory('')
+        fetchMenu()
+      } else {
+        setMessage('❌ ' + getErrorMessage(res.status, data.message))
+      }
+    } catch (error) {
+      setMessage('❌ ' + NETWORK_ERROR)
     }
   }
 
   // izmeni jelo na serveru
   const updateItem = async (id, updatedItem) => {
-    const res = await fetch(`/api/menu/${id}`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(updatedItem),
-    })
-    const data = await res.json()
+    try {
+      const res = await fetch(`/api/menu/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(updatedItem),
+      })
+      const data = await res.json().catch(() => ({}))
 
-    if (res.ok) {
-      setMessage('✏️ Jelo je izmenjeno')
-      fetchMenu()
-    } else {
-      setMessage('❌ ' + data.message)
+      if (res.ok) {
+        setMessage('✏️ Jelo je izmenjeno')
+        fetchMenu()
+      } else {
+        setMessage('❌ ' + getErrorMessage(res.status, data.message))
+      }
+    } catch (error) {
+      setMessage('❌ ' + NETWORK_ERROR)
     }
   }
 
   // obriši jelo na serveru
   const deleteItem = async (id) => {
-    const res = await fetch(`/api/menu/${id}`, {
-      method: 'DELETE',
-    })
-    const data = await res.json()
+    try {
+      const res = await fetch(`/api/menu/${id}`, {
+        method: 'DELETE',
+      })
+      const data = await res.json().catch(() => ({}))
 
-    if (res.ok) {
-      setMessage('🗑️ Jelo je obrisano')
-      fetchMenu()
-    } else {
-      setMessage('❌ ' + data.message)
+      if (res.ok) {
+        setMessage('🗑️ Jelo je obrisano')
+        fetchMenu()
+      } else {
+        setMessage('❌ ' + getErrorMessage(res.status, data.message))
+      }
+    } catch (error) {
+      setMessage('❌ ' + NETWORK_ERROR)
     }
   }
 
@@ -94,6 +114,8 @@ function MenuPage() {
 
       {loading ? (
         <p>Učitavanje...</p>
+      ) : loadError ? (
+        <p>❌ {loadError}</p>
       ) : (
         <>
           <p>Broj jela: {menu.length}</p>
