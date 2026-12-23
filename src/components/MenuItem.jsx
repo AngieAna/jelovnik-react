@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 
 function MenuItem({ id, name, price, category, onDelete, onUpdate }) {
   const [isEditing, setIsEditing] = useState(false)
@@ -50,7 +51,7 @@ function MenuItem({ id, name, price, category, onDelete, onUpdate }) {
   // običan prikaz
   return (
     <li>
-      {name} – {price} din ({category}){' '}
+      <Link to={`/jelo/${id}`}>{name}</Link> – {price} din ({category}){' '}
       <button onClick={() => setIsEditing(true)}>✏️ Izmeni</button>{' '}
       <button onClick={() => onDelete(id)}>🗑️ Obriši</button>
     </li>

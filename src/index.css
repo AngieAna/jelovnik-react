@@ -58,3 +58,14 @@ button:hover {
 form p {
   margin: 10px 0;
 }
+
+a {
+  color: #8e6cc9;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #f4a7c8;
+  text-decoration: underline;
+}
